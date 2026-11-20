@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,9 +12,14 @@ public class PlayerController : MonoBehaviour
     private InputAction moveAction;
     private int score = 0;
     public TextMeshProUGUI scoreText;
-    
+
     public TextMeshProUGUI winText;
     public int targetScore = 4;
+
+    public AudioClip 收集音效;
+    public AudioClip Win音效;
+    public AudioClip Win人聲音效;
+    public AudioSource audioSource;
 
 
     void Awake()
@@ -22,12 +28,11 @@ public class PlayerController : MonoBehaviour
 
         moveAction = InputSystem.actions.FindAction("Move");
     }
-    
+
     private void Start()
     {
         UpdateScoreUI();
         winText.gameObject.SetActive(false);
-
     }
 
     void OnEnable()
@@ -51,13 +56,16 @@ public class PlayerController : MonoBehaviour
 
         rb.AddForce(movement * speed);
     }
-    
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("PickUp"))
         {
             score++;
-            
+         
+                audioSource.PlayOneShot(收集音效);
+        
+
             UpdateScoreUI();
             CheckWinCondition();
 
@@ -66,15 +74,21 @@ public class PlayerController : MonoBehaviour
             other.gameObject.SetActive(false);
         }
     }
-    
+
     private void CheckWinCondition()
     {
         if (score >= targetScore)
         {
+            if (winText.gameObject.activeSelf == false)
+            {
+                audioSource.PlayOneShot(Win音效);
+                audioSource.PlayOneShot(Win人聲音效);
+            }
+
             winText.gameObject.SetActive(true);
         }
     }
-    
+
     private void UpdateScoreUI()
     {
         scoreText.text = "Score: " + score;
