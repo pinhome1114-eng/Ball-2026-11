@@ -19,7 +19,7 @@ public class PlayerController : MonoBehaviour
     public AudioClip 收集音效;
     public AudioClip Win音效;
     public AudioClip Win人聲音效;
-    public AudioSource audioSource;
+    //public AudioSource audioSource;
 
 
     void Awake()
@@ -62,9 +62,9 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("PickUp"))
         {
             score++;
-         
-                audioSource.PlayOneShot(收集音效);
-        
+            
+            GameDB.Audio.Play(收集音效);
+       
 
             UpdateScoreUI();
             CheckWinCondition();
@@ -75,22 +75,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void CheckWinCondition()
-    {
-        if (score >= targetScore)
-        {
-            if (winText.gameObject.activeSelf == false)
-            {
-                audioSource.PlayOneShot(Win音效);
-                audioSource.PlayOneShot(Win人聲音效);
-            }
-
-            winText.gameObject.SetActive(true);
-        }
-    }
-
     private void UpdateScoreUI()
     {
         scoreText.text = "Score: " + score;
+    }
+     
+    private void CheckWinCondition()
+    {
+        if (score == targetScore)
+        {
+            GameDB.Audio.Play(Win音效);
+            GameDB.Audio.Play(Win人聲音效);
+            winText.gameObject.SetActive(true);
+        }
     }
 }
