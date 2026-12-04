@@ -23,7 +23,7 @@ public class S1Mgr : MonoBehaviour
         btnBackToMenu.onClick.AddListener(OnMainClick);
         
         winPanel.gameObject.SetActive(false); //關閉結束畫面面板
-        GameDB.isGameOver = 0; //清空目前分數
+        GameDB.CurrentScore = 0; //清空目前分數
         GameDB.isGameOver = false; //設定遊戲尚未結束
     }
 
