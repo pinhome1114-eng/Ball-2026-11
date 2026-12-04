@@ -13,7 +13,8 @@ public class PlayerController : MonoBehaviour
     private int score = 0;
     public TextMeshProUGUI scoreText;
 
-    public TextMeshProUGUI winText;
+    //public TextMeshProUGUI winText;
+    public GameObject winPanel;
     public int targetScore = 4;
 
     public AudioClip 收集音效;
@@ -32,7 +33,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         UpdateScoreUI();
-        winText.gameObject.SetActive(false);
+        winPanel.gameObject.SetActive(false);
     }
 
     void OnEnable()
@@ -52,9 +53,12 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y);
-
-        rb.AddForce(movement * speed);
+        if (isGameWin == false)
+        {
+            Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y);
+            
+                    rb.AddForce(movement * speed);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -92,7 +96,7 @@ public class PlayerController : MonoBehaviour
             isGameWin = true;
             GameDB.Audio.Play(Win音效);
             GameDB.Audio.Play(Win人聲音效);
-            winText.gameObject.SetActive(true);
+            winPanel.gameObject.SetActive(true);
         }
     }
 }
